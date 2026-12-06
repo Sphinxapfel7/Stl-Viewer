@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>STL Viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<header id="top">
+  <button id="btnOpen" class="primary">Öffnen</button>
+  <div id="fileName">Keine Datei</div>
+  <button id="btnInfo" disabled>Info</button>
+</header>
+
+<div id="empty">
+  <div class="hero">
+    <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+      <path d="M32 6 56 19v26L32 58 8 45V19z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <p>STL-Datei auswählen</p>
+    <small>Alles läuft lokal auf dem Gerät, ohne Internet.</small>
+  </div>
+</div>
+
+<div id="busy" hidden><div class="spinner"></div><span id="busyText">Lade…</span></div>
+<div id="toast" hidden></div>
+
+<nav id="bar" hidden>
+  <div class="seg" role="group" aria-label="Darstellung">
+    <button data-mode="solid" class="on">Körper</button>
+    <button data-mode="wire">Gitter</button>
+    <button data-mode="over">Überhang</button>
+  </div>
+  <div class="seg" role="group" aria-label="Ansicht">
+    <button data-view="iso">Iso</button>
+    <button data-view="front">Vorn</button>
+    <button data-view="right">Rechts</button>
+    <button data-view="top">Oben</button>
+    <button data-view="bottom">Unten</button>
+  </div>
+</nav>
+
+<section id="sheet" hidden>
+  <div class="grab"></div>
+  <h2 id="shName">–</h2>
+  <dl id="stats"></dl>
+
+  <h3>Anzeige</h3>
+  <label class="row" id="rowOver"><span>Überhangwinkel <b id="overVal">45°</b></span>
+    <input id="overAngle" type="range" min="20" max="80" value="45"></label>
+  <label class="row"><span>Schnitt in Z <b id="clipVal">aus</b></span>
+    <input id="clipZ" type="range" min="0" max="1000" value="1000"></label>
+  <label class="chk"><input id="chkGrid" type="checkbox" checked><span>Druckbett-Raster</span></label>
+  <label class="chk"><input id="chkAxes" type="checkbox" checked><span>Achsen (X rot, Y grün, Z blau)</span></label>
+  <div class="row"><span>Modellfarbe</span>
+    <div id="swatches"></div></div>
+  <button id="btnClose" class="primary wide">Schließen</button>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
