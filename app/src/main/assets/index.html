@@ -13,6 +13,7 @@
 <header id="top">
   <button id="btnOpen" class="primary">Öffnen</button>
   <div id="fileName">Keine Datei</div>
+  <button id="btnRot" disabled>Drehen</button>
   <button id="btnInfo" disabled>Info</button>
 </header>
 
@@ -45,6 +46,25 @@
     <button data-view="bottom">Unten</button>
   </div>
 </nav>
+
+<section id="rot" hidden>
+  <div class="grab"></div>
+  <h2>Bauteil drehen</h2>
+  <div class="seg full" id="steps" role="group" aria-label="Schrittweite">
+    <button data-step="90" class="on">90°</button>
+    <button data-step="45">45°</button>
+    <button data-step="15">15°</button>
+    <button data-step="5">5°</button>
+  </div>
+  <div class="axis"><span class="ax x">X</span><button data-rot="x-">−</button><button data-rot="x+">+</button></div>
+  <div class="axis"><span class="ax y">Y</span><button data-rot="y-">−</button><button data-rot="y+">+</button></div>
+  <div class="axis"><span class="ax z">Z</span><button data-rot="z-">−</button><button data-rot="z+">+</button></div>
+  <div class="two">
+    <button id="btnFlat" class="primary">Auf Fläche legen</button>
+    <button id="btnRotReset">Zurücksetzen</button>
+  </div>
+  <button id="btnRotClose" class="wide">Schließen</button>
+</section>
 
 <section id="sheet" hidden>
   <div class="grab"></div>

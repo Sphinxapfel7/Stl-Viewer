@@ -51,15 +51,24 @@ button.wide { width: 100%; margin-top: 14px; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 
-#sheet {
+#sheet, #rot {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; max-height: 82%;
   overflow-y: auto; touch-action: pan-y;
   background: var(--panel); backdrop-filter: blur(10px);
   border-top: 1px solid var(--line); border-radius: 18px 18px 0 0;
   padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
 }
+.seg.full { width: 100%; margin: 4px 0 8px; }
+.seg.full button { flex: 1; }
+.axis { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+.ax { font-weight: 700; font-size: 18px; text-align: center; }
+.ax.x { color: rgb(255, 99, 99); }
+.ax.y { color: rgb(110, 220, 120); }
+.ax.z { color: rgb(90, 160, 255); }
+.axis button { font-size: 22px; }
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
 .grab { width: 40px; height: 4px; border-radius: 2px; background: #3a424f; margin: 4px auto 10px; }
-#sheet h2 { margin: 0 0 8px; font-size: 17px; overflow-wrap: anywhere; }
+#sheet h2, #rot h2 { margin: 0 0 8px; font-size: 17px; overflow-wrap: anywhere; }
 #sheet h3 { margin: 16px 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
 dt { color: var(--muted); }
@@ -80,6 +89,7 @@ input[type=range] { width: 100%; height: 36px; accent-color: var(--accent); touc
   display: flex; align-items: center; gap: 12px; padding: 14px 20px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
 }
+#toast.hint { background: var(--panel); border-color: var(--accent); }
 #toast { bottom: calc(90px + env(safe-area-inset-bottom)); max-width: 88%; padding: 12px 16px; background: #3a1f22; border: 1px solid #7a3a40; border-radius: 12px; text-align: center; }
 .spinner { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #3a424f; border-top-color: var(--accent); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
