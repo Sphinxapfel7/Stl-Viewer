@@ -1,11 +1,17 @@
 package app.stlviewer;
 
 import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.provider.OpenableColumns;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -17,6 +23,7 @@ import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.URLEncoder;
 import java.util.HashMap;
 import java.util.Map;
@@ -77,6 +84,7 @@ public class MainActivity extends Activity {
             }
         });
 
+        web.addJavascriptInterface(new Bridge(), "Android");
         setContentView(web);
         rememberIntentFile(getIntent());
         web.loadUrl("https://" + HOST + "/index.html");
@@ -111,6 +119,38 @@ public class MainActivity extends Activity {
             web.destroy();
         }
         super.onDestroy();
+    }
+
+    /** Brücke für die Web-App: speichert ein PNG in Bilder/CAD Viewer (kein Speicherzugriff nötig ab Android 10). */
+    private class Bridge {
+        @JavascriptInterface
+        public boolean saveImage(String base64, String name) {
+            try {
+                byte[] data = Base64.decode(base64, Base64.DEFAULT);
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CAD Viewer");
+                v.put(MediaStore.Images.Media.IS_PENDING, 1);
+                ContentResolver r = getContentResolver();
+                Uri uri = r.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) {
+                    return false;
+                }
+                OutputStream os = r.openOutputStream(uri);
+                if (os == null) {
+                    return false;
+                }
+                os.write(data);
+                os.close();
+                ContentValues done = new ContentValues();
+                done.put(MediaStore.Images.Media.IS_PENDING, 0);
+                r.update(uri, done, null, null);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
     }
 
     /** Stores the file passed via "open with" / "share" so the web app can fetch it. */
