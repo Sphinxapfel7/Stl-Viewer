@@ -27,6 +27,9 @@
                 <data android:mimeType="application/sla" />
                 <data android:mimeType="application/vnd.ms-pki.stl" />
                 <data android:mimeType="application/x-navistyle" />
+                <data android:mimeType="model/step" />
+                <data android:mimeType="application/step" />
+                <data android:mimeType="application/STEP" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
