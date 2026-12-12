@@ -2,6 +2,7 @@ package app.stlviewer;
 
 import android.app.Activity;
 import android.content.ContentResolver;
+import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.database.Cursor;
@@ -123,6 +124,14 @@ public class MainActivity extends Activity {
 
     /** Brücke für die Web-App: speichert ein PNG in Bilder/CAD Viewer (kein Speicherzugriff nötig ab Android 10). */
     private class Bridge {
+        private Uri lastImage;
+
+        @JavascriptInterface
+        public boolean openImage() {
+            Uri u = lastImage;
+            return u != null && openInEditor(u);
+        }
+
         @JavascriptInterface
         public boolean saveImage(String base64, String name) {
             try {
@@ -146,11 +155,28 @@ public class MainActivity extends Activity {
                 ContentValues done = new ContentValues();
                 done.put(MediaStore.Images.Media.IS_PENDING, 0);
                 r.update(uri, done, null, null);
+                lastImage = uri;
                 return true;
             } catch (Exception e) {
                 return false;
             }
         }
+    }
+
+    /** Öffnet das zuletzt gespeicherte Bild in einem Bearbeitungsprogramm (Fallback: Bildbetrachter). */
+    private boolean openInEditor(Uri uri) {
+        for (String action : new String[] { Intent.ACTION_EDIT, Intent.ACTION_VIEW }) {
+            try {
+                Intent i = new Intent(action);
+                i.setDataAndType(uri, "image/png");
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                startActivity(i);
+                return true;
+            } catch (ActivityNotFoundException ignored) {
+                // nächste Möglichkeit probieren
+            }
+        }
+        return false;
     }
 
     /** Stores the file passed via "open with" / "share" so the web app can fetch it. */
