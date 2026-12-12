@@ -163,20 +163,17 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Öffnet das zuletzt gespeicherte Bild in einem Bearbeitungsprogramm (Fallback: Bildbetrachter). */
+    /** Zeigt die Auswahl aller Apps, die das Bild öffnen können (Galerie, Fotos, Editoren ...). */
     private boolean openInEditor(Uri uri) {
-        for (String action : new String[] { Intent.ACTION_EDIT, Intent.ACTION_VIEW }) {
-            try {
-                Intent i = new Intent(action);
-                i.setDataAndType(uri, "image/png");
-                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-                startActivity(i);
-                return true;
-            } catch (ActivityNotFoundException ignored) {
-                // nächste Möglichkeit probieren
-            }
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(uri, "image/png");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(i, "Bild öffnen mit"));
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return false;
         }
-        return false;
     }
 
     /** Stores the file passed via "open with" / "share" so the web app can fetch it. */
